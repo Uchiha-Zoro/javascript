@@ -171,33 +171,71 @@ setTimeout(() => {
 //     });
 // };
 
+const getJSON = function (url, errorMsg = 'Something went wrong') {
+  return fetch(url).then(response => {
+    if (!response.ok) throw new Error(`${errorMsg} (${response.status})`);
+
+    return response.json();
+  });
+};
+
+// const getCountryData = function (country) {
+//   // Country 1
+//   fetch(`https://countries.dev/name/${country}`)
+//     .then(response => {
+//       if (!response.ok)
+//         throw new Error(`Country not found (${response.status})`);
+
+//       return response.json();
+//     })
+//     .then(data => {
+//       renderCountry(data[0]);
+//       // const neighbour = data[0].borders?.[0];
+//       const neighbour = 'sads';
+
+//       if (!neighbour) return;
+
+//       // Country 2
+//       return fetch(`https://countries.dev/alpha/${neighbour}`);
+
+//       // return fetch(`https://countries.dev/alpha/${neighbour}`).then(response =>
+//       //   response.json(),
+//       // );
+//     })
+//     .then(response => {
+//       if (!response.ok)
+//         throw new Error(`Country not found (${response.status})`);
+//       response.json();
+//     })
+//     .then(data => renderCountry(data, 'neighbour'))
+//     .catch(err => {
+//       console.error(`${err} 💥💥💥`);
+//       renderError(`Something went wrong 💥💥 ${err.message}. Try again!`);
+//     })
+//     .finally(() => {
+//       countriesContainer.style.opacity = 1;
+//     });
+// };
+
 const getCountryData = function (country) {
   // Country 1
-  fetch(`https://countries.dev/name/${country}`)
-    .then(response => {
-      if (!response.ok)
-        throw new Error(`Country not found (${response.status})`);
-
-      return response.json();
-    })
+  getJSON(`https://countries.dev/name/${country}`, 'Country not found')
     .then(data => {
       renderCountry(data[0]);
-      // const neighbour = data[0].borders?.[0];
-      const neighbour = 'sads';
+      const neighbour = data[0].borders?.[0];
+      // const neighbour = 'sads';
 
-      if (!neighbour) return;
+      if (!neighbour) throw new Error('No Neighbour found!');
 
       // Country 2
-      return fetch(`https://countries.dev/alpha/${neighbour}`);
+      return getJSON(
+        `https://countries.dev/alpha/${neighbour}`,
+        'Country not found',
+      );
 
       // return fetch(`https://countries.dev/alpha/${neighbour}`).then(response =>
       //   response.json(),
       // );
-    })
-    .then(response => {
-      if (!response.ok)
-        throw new Error(`Country not found (${response.status})`);
-      response.json();
     })
     .then(data => renderCountry(data, 'neighbour'))
     .catch(err => {
@@ -216,3 +254,4 @@ btn.addEventListener('click', function () {
 });
 
 // getCountryData('ggffx');
+getCountryData('australia');
