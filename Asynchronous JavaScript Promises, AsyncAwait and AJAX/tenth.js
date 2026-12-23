@@ -174,7 +174,11 @@ setTimeout(() => {
 const getCountryData = function (country) {
   // Country 1
   fetch(`https://countries.dev/name/${country}`)
-    .then(response => response.json())
+    .then(response => {
+      if (!response) throw new Error(`Country not found (${response.status})`);
+
+      return response.json();
+    })
     .then(data => {
       renderCountry(data[0]);
       const neighbour = data[0].borders?.[0];
@@ -204,3 +208,5 @@ btn.addEventListener('click', function () {
   // getCountryData('united states of america');
   // getCountryData('germany');
 });
+
+getCountryData('ggffx');
