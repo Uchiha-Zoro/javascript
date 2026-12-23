@@ -166,6 +166,8 @@ const getCountryData = function (country) {
     .then(data => renderCountry(data, 'neighbour'));
 };
 
-getCountryData('portugal');
-// getCountryData('united states of america');
-// getCountryData('germany');
+btn.addEventListener('click', function () {
+  // getCountryData('portugal');
+  // getCountryData('united states of america');
+  getCountryData('germany');
+});
