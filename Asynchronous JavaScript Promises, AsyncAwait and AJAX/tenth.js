@@ -175,13 +175,15 @@ const getCountryData = function (country) {
   // Country 1
   fetch(`https://countries.dev/name/${country}`)
     .then(response => {
-      if (!response) throw new Error(`Country not found (${response.status})`);
+      if (!response.ok)
+        throw new Error(`Country not found (${response.status})`);
 
       return response.json();
     })
     .then(data => {
       renderCountry(data[0]);
-      const neighbour = data[0].borders?.[0];
+      // const neighbour = data[0].borders?.[0];
+      const neighbour = 'sads';
 
       if (!neighbour) return;
 
@@ -192,7 +194,11 @@ const getCountryData = function (country) {
       //   response.json(),
       // );
     })
-    .then(response => response.json())
+    .then(response => {
+      if (!response.ok)
+        throw new Error(`Country not found (${response.status})`);
+      response.json();
+    })
     .then(data => renderCountry(data, 'neighbour'))
     .catch(err => {
       console.error(`${err} 💥💥💥`);
@@ -209,4 +215,4 @@ btn.addEventListener('click', function () {
   // getCountryData('germany');
 });
 
-getCountryData('ggffx');
+// getCountryData('ggffx');
