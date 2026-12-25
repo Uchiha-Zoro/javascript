@@ -323,6 +323,7 @@ whereAmI(19.037, 72.873);
 whereAmI(-33.933, 18.474);
 */
 
+/*
 console.log('Test Start');
 setTimeout(() => console.log('0 sec Timer'), 0);
 Promise.resolve('Resolved promise 1').then(res => console.log(res));
@@ -333,3 +334,14 @@ Promise.resolve('Resolved promise 2').then(res => {
 });
 
 console.log('Test end');
+*/
+
+// Building a Smiple Promise
+
+const lotteryPromise = new Promise(function (resolve, reject) {
+  if (Math.random() >= 0.5) {
+    resolve('You WIN 💰');
+  } else {
+    reject('You Lost your money 💩');
+  }
+});
