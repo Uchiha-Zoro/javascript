@@ -419,7 +419,7 @@ getPosition().then(pos => console.log(pos));
 const whereAmI = function () {
   getPosition()
     .then(pos => {
-      const { latitude: lat, latitude: lng } = pos.coords;
+      const { latitude: lat, longitude: lng } = pos.coords;
 
       return fetch(
         `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}`,
