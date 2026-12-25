@@ -339,9 +339,14 @@ console.log('Test end');
 // Building a Smiple Promise
 
 const lotteryPromise = new Promise(function (resolve, reject) {
-  if (Math.random() >= 0.5) {
-    resolve('You WIN 💰');
-  } else {
-    reject('You Lost your money 💩');
-  }
+  console.log('Lottery draw is happening 🔮');
+  setTimeout(function () {
+    if (Math.random() >= 0.5) {
+      resolve('You WIN 💰');
+    } else {
+      reject('You Lost your money 💩');
+    }
+  }, 2000);
 });
+
+lotteryPromise.then(res => console.log(res)).catch(err => console.error(err));
