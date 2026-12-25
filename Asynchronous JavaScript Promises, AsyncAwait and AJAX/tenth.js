@@ -473,6 +473,8 @@ TEST DATA: Images in the img folder. Test the error handler by passing a wrong i
 GOOD LUCK 😀
 */
 
+// My Solution
+
 const wait = function (seconds) {
   return new Promise(function (resolve, reject) {
     setTimeout(resolve, seconds * 1000);
