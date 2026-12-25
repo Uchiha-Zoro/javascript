@@ -473,6 +473,12 @@ TEST DATA: Images in the img folder. Test the error handler by passing a wrong i
 GOOD LUCK 😀
 */
 
+const wait = function (seconds) {
+  return new Promise(function (resolve, reject) {
+    setTimeout(resolve, seconds * 1000);
+  });
+};
+
 const imageContainer = document.querySelector('.images');
 
 const createImage = function (imgPath) {
@@ -491,8 +497,15 @@ const createImage = function (imgPath) {
   });
 };
 
+let currentImg;
+
 createImage('img/img-1.jpg')
   .then(img => {
+    currentImg = img;
     console.log('Image 1 loaded');
+    return wait(2);
+  })
+  .then(() => {
+    currentImg.style.display = 'none';
   })
   .catch(err => console.error(err));
