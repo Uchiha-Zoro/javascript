@@ -530,14 +530,29 @@ createImage('img/img-1.jpg')
 
 // Consuming Promises with AsyncAwait
 
-const whereAmI = async function (country) {
-  // fetch(`https://countries.dev/name/${country}`).then(res => console.log(res));
+const getPosition = function () {
+  return new Promise(function (resolve, reject) {
+    navigator.geolocation.getCurrentPosition(resolve, reject);
+  });
+};
 
-  const res = await fetch(`https://countries.dev/name/${country}`);
+const whereAmI = async function () {
+  const pos = await getPosition();
+
+  const { latitude: lat, longitude: lng } = pos.coords;
+
+  const resGeo = await fetch(
+    `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}`,
+  );
+  const dataGeo = await resGeo.json();
+  console.log(dataGeo);
+
+  // fetch(`https://countries.dev/name/${country}`).then(res => console.log(res));
+  const res = await fetch(`https://countries.dev/name/${dataGeo.countryName}`);
   const data = await res.json();
   console.log(data);
   renderCountry(data[0]);
 };
 
-whereAmI('portugal');
+whereAmI();
 console.log('FIRST');
