@@ -537,30 +537,37 @@ const getPosition = function () {
 };
 
 const whereAmI = async function () {
-  const pos = await getPosition();
+  try {
+    const pos = await getPosition();
 
-  const { latitude: lat, longitude: lng } = pos.coords;
+    const { latitude: lat, longitude: lng } = pos.coords;
 
-  const resGeo = await fetch(
-    `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}`,
-  );
-  const dataGeo = await resGeo.json();
-  console.log(dataGeo);
+    const resGeo = await fetch(
+      `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}`,
+    );
+    const dataGeo = await resGeo.json();
+    console.log(dataGeo);
 
-  // fetch(`https://countries.dev/name/${country}`).then(res => console.log(res));
-  const res = await fetch(`https://countries.dev/name/${dataGeo.countryName}`);
-  const data = await res.json();
-  console.log(data);
-  renderCountry(data[0]);
+    // fetch(`https://countries.dev/name/${country}`).then(res => console.log(res));
+    const res = await fetch(
+      `https://countries.dev/name/${dataGeo.countryName}`,
+    );
+    const data = await res.json();
+    console.log(data);
+    renderCountry(data[0]);
+  } catch (err) {
+    console.error(`${err} 💥`);
+    renderError(`Something went wrong 💥 ${err.message}`);
+  }
 };
 
 whereAmI();
 console.log('FIRST');
 
-try {
-  let y = 1;
-  const x = 2;
-  x = 3;
-} catch (err) {
-  alert(err.message);
-}
+// try {
+//   let y = 1;
+//   const x = 2;
+//   x = 3;
+// } catch (err) {
+//   alert(err.message);
+// }
