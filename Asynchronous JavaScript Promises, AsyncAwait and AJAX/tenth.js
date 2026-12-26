@@ -474,7 +474,7 @@ GOOD LUCK 😀
 */
 
 // My Solution
-
+/*
 const wait = function (seconds) {
   return new Promise(function (resolve, reject) {
     setTimeout(resolve, seconds * 1000);
@@ -526,3 +526,18 @@ createImage('img/img-1.jpg')
     return wait(2);
   })
   .catch(err => console.error(err));
+*/
+
+// Consuming Promises with AsyncAwait
+
+const whereAmI = async function (country) {
+  // fetch(`https://countries.dev/name/${country}`).then(res => console.log(res));
+
+  const res = await fetch(`https://countries.dev/name/${country}`);
+  const data = await res.json();
+  console.log(data);
+  renderCountry(data[0]);
+};
+
+whereAmI('portugal');
+console.log('FIRST');
