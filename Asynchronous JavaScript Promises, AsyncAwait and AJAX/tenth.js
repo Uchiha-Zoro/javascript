@@ -562,6 +562,9 @@ const whereAmI = async function () {
   } catch (err) {
     console.error(`${err} 💥`);
     renderError(` 💥 ${err.message}`);
+
+    // Reject promise returned from async function
+    throw err;
   }
 };
 
