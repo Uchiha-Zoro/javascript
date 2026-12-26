@@ -548,7 +548,6 @@ const whereAmI = async function () {
     if (!resGeo.ok) throw new Error('Problem getting location data');
 
     const dataGeo = await resGeo.json();
-    console.log(dataGeo);
 
     // fetch(`https://countries.dev/name/${country}`).then(res => console.log(res));
     const res = await fetch(
@@ -557,16 +556,19 @@ const whereAmI = async function () {
     if (!res.ok) throw new Error('Problem getting country');
 
     const data = await res.json();
-    console.log(data);
     renderCountry(data[0]);
+
+    return `You are in ${dataGeo.city}, ${dataGeo.countryName}`;
   } catch (err) {
     console.error(`${err} 💥`);
     renderError(` 💥 ${err.message}`);
   }
 };
 
-whereAmI();
-console.log('FIRST');
+console.log('1: Will get location');
+const city = whereAmI();
+console.log(city);
+console.log('3: Finished getting location');
 
 // try {
 //   let y = 1;
