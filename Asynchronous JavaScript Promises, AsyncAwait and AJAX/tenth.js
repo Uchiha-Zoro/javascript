@@ -545,6 +545,8 @@ const whereAmI = async function () {
     const resGeo = await fetch(
       `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}`,
     );
+    if (!resGeo.ok) throw new Error('Problem getting location data');
+
     const dataGeo = await resGeo.json();
     console.log(dataGeo);
 
@@ -552,12 +554,14 @@ const whereAmI = async function () {
     const res = await fetch(
       `https://countries.dev/name/${dataGeo.countryName}`,
     );
+    if (!res.ok) throw new Error('Problem getting country');
+
     const data = await res.json();
     console.log(data);
     renderCountry(data[0]);
   } catch (err) {
     console.error(`${err} 💥`);
-    renderError(`Something went wrong 💥 ${err.message}`);
+    renderError(` 💥 ${err.message}`);
   }
 };
 
