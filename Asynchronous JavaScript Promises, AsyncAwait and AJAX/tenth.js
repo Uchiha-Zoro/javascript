@@ -643,3 +643,10 @@ const timeout = function (sec) {
 Promise.race([getJSON(`https://countries.dev/name/tanzania`), timeout(1)])
   .then(res => console.log(res[0]))
   .catch(err => console.error(err));
+
+// Promise.allSettled
+Promise.allSettled([
+  Promise.resolve('Success'),
+  Promise.reject('ERROR'),
+  Promise.resolve('Another Success'),
+]).then(res => console.log(res));
