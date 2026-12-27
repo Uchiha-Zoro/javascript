@@ -631,3 +631,15 @@ get3Countries('portugal', 'canada', 'tanzania');
   ]);
   console.log(res[0]);
 })();
+
+const timeout = function (sec) {
+  return new Promise(function (_, reject) {
+    setTimeout(function () {
+      reject(new Error('Request took too long'));
+    }, sec * 1000);
+  });
+};
+
+Promise.race([getJSON(`https://countries.dev/name/tanzania`), timeout(1)])
+  .then(res => console.log(res[0]))
+  .catch(err => console.error(err));
