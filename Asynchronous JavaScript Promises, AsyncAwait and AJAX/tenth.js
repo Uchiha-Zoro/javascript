@@ -598,6 +598,7 @@ console.log('1: Will get location');
 // }
 */
 
+/*
 const get3Countries = async function (c1, c2, c3) {
   try {
     // const [data1] = await getJSON(`https://countries.dev/name/${c1}`);
@@ -612,10 +613,21 @@ const get3Countries = async function (c1, c2, c3) {
       getJSON(`https://countries.dev/name/${c3}`),
     ]);
 
-    console.log(data.map(d => d[0].capital));
+    console.log(data.map(d => d[0].capital)); 
   } catch (err) {
     console.error(err);
   }
 };
 
 get3Countries('portugal', 'canada', 'tanzania');
+*/
+
+// Promise.race
+(async function () {
+  const res = await Promise.race([
+    getJSON(`https://countries.dev/name/italy`),
+    getJSON(`https://countries.dev/name/egypt`),
+    getJSON(`https://countries.dev/name/mexico`),
+  ]);
+  console.log(res[0]);
+})();
