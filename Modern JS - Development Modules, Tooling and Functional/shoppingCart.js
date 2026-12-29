@@ -1,6 +1,11 @@
 // Exporting Module
 console.log('Exporting Module');
 
+// Blocking Code
+console.log('start Fetching');
+await fetch('https://jsonplaceholder.typicode.com/users');
+console.log('Finished Feching');
+
 const shippingCost = 10;
 export const cart = [];
 
