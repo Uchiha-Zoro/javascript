@@ -35,3 +35,10 @@ add('bread', 6);
 add('apples', 5);
 
 console.log(cart);
+
+console.log('Start Fetching');
+
+const res = await fetch('https://jsonplaceholder.typicode.com/posts');
+const data = await res.json();
+console.log(data);
+console.log('Something');
