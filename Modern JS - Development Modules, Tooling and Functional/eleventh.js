@@ -52,4 +52,8 @@ const getLastPost = async function (url) {
 const lastPost = getLastPost();
 console.log(lastPost);
 
-lastPost.then(last => console.log(last));
+// Not very clean
+// lastPost.then(last => console.log(last));
+
+const lastPost2 = await getLastPost();
+console.log(lastPost2);
