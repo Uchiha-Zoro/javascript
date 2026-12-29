@@ -16,6 +16,15 @@
 
 console.log('Importing Module');
 
-import * as ShoppingCart from './shoppingCart.js';
+// import * as ShoppingCart from './shoppingCart.js';
+// ShoppingCart.addToCart('bread', 6);
 
-ShoppingCart.addToCart('bread', 6);
+import add, {
+  addToCart,
+  totalPrice as price,
+  totalPrice,
+  tq,
+} from './shoppingCart.js';
+
+add('pizza', 2);
+console.log(price);
