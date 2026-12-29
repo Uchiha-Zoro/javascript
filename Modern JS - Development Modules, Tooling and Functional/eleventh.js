@@ -1,5 +1,7 @@
 // Importing Module
 
+import { addToCart } from "./shoppingCart";
+
 /*
 // import {
 //   addToCart,
@@ -96,3 +98,6 @@ export.addToCart =  function (product, quantity) {
       `${quantity} ${product} added to cart (shipping cost is ${shippingCost})`,
     );
   };
+
+// Import 
+const {addToCart} = require('./shoppingCart.js');
