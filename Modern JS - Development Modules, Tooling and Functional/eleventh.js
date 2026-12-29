@@ -29,5 +29,9 @@ console.log('Importing Module');
 // add('pizza', 2);
 // console.log(price);
 
-import add from './shoppingCart.js';
+import add, { cart } from './shoppingCart.js';
 add('pizza', 3);
+add('bread', 6);
+add('apples', 5);
+
+console.log(cart);
