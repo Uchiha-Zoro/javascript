@@ -36,9 +36,20 @@ add('apples', 5);
 
 console.log(cart);
 
-console.log('Start Fetching');
+// console.log('Start Fetching');
+// const res = await fetch('https://jsonplaceholder.typicode.com/posts');
+// const data = await res.json();
+// console.log(data);
+// console.log('Something');
 
-const res = await fetch('https://jsonplaceholder.typicode.com/posts');
-const data = await res.json();
-console.log(data);
-console.log('Something');
+const getLastPost = async function (url) {
+  const res = await fetch('https://jsonplaceholder.typicode.com/posts');
+  const data = await res.json();
+
+  return { title: data.at(-1).title, text: data.at(-1).body };
+};
+
+const lastPost = getLastPost();
+console.log(lastPost);
+
+lastPost.then(last => console.log(last));
